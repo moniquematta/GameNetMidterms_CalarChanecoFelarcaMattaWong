@@ -26,7 +26,12 @@ public class DwayneAbility : MonoBehaviour
     private void FixedUpdate()
     {
         _isGrounded = playerScript.isGrounded;
-        
+
+        if (_isPoundActive && _isGrounded) // Check if the player has touched the ground
+        {
+            ResetPound();
+        }
+
         if (!_isClimbActive)
         {
             return;
@@ -133,14 +138,14 @@ public class DwayneAbility : MonoBehaviour
     #region Ground Pound Logic
     public void ActivatePound()
     {
+        if (_isPoundActive || _isGrounded)
+        {
+            return;
+        }
+
         Vector2 dashDirection = Vector2.down;
         _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, dashDirection.y * _poundSpeed);
         _isPoundActive = true; // Pounding commence
-
-        if (_isGrounded) // Check if the player has touched the ground
-        {
-            ResetPound();
-        }
     }
 
     private void ResetPound()
