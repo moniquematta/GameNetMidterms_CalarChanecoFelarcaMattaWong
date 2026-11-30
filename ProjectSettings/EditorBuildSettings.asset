@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Lvl2.unity
     guid: 127aa52d7791cb448b23e0934e2e4360
   - enabled: 1
+    path: Assets/Scenes/Lvl3.unity
+    guid: f35ae7558a9dde44a8473fe370dc7b67
+  - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: a57be9f85c1c2a84a8474971d4839e3f
   m_configObjects:

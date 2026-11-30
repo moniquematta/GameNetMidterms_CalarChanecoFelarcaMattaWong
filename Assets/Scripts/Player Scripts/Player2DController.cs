@@ -152,13 +152,9 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         Renderer.color = Color.blue;
         dwayneAbility.ActivatePound();
 
-        if (!dwayneAbility.IsPoundActive)
-        {
-            isDashing = false;
-            Renderer.color = Color.white;
-        }
-
         yield return new WaitUntil(() => !dwayneAbility.IsPoundActive);
+        isDashing = false;
+        Renderer.color = Color.white;
     }
 
 
