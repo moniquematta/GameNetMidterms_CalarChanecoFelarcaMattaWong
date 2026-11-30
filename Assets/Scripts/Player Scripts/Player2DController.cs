@@ -105,13 +105,33 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         {
             StartCoroutine(Dash());
         }
+
         // Climb ability (for Dwayne) -- F key
         if (gameObject.name == "Player2(Clone)" && Input.GetKeyDown(KeyCode.F))
         {
             StartCoroutine(Climb());
         }
+        // Ground Pound ability (for Dwayne) -- R key
+        // Reusing the isDashing variable here because technically it shouldn't interfere with the other
+        if (gameObject.name == "Player2(Clone)" && Input.GetKeyDown(KeyCode.R) && !isDashing)
+        {
+            StartCoroutine(Pound());
+        }
     }
 
+    // ============== EMMA ABILITY ===============
+    IEnumerator Dash()
+    {
+        isDashing = true;
+        Renderer.color = Color.orange;
+        abilityScript.GetComponent<EmmaAbility>().ActivateDash();
+
+        yield return new WaitForSeconds(0.2f); // Replace with actual dash duration
+        isDashing = false;
+        Renderer.color = Color.white;
+    }
+
+    // ============= DWAYNE ABILITY =============
     private bool IsClimbing()
     {
         return gameObject.name == "Player2(Clone)" &&
@@ -125,16 +145,20 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         yield return new WaitUntil(() => !dwayneAbility.IsClimbActive);
     }
 
-    IEnumerator Dash()
+    IEnumerator Pound()
     {
         isDashing = true;
-        Renderer.color = Color.orange;
-        abilityScript.GetComponent<EmmaAbility>().ActivateDash();
+        Renderer.color = Color.blue;
+        abilityScript.GetComponent<DwayneAbility>().ActivatePound();
 
-        yield return new WaitForSeconds(0.2f); // Replace with actual dash duration
-        isDashing = false;
-        Renderer.color = Color.white;
+        if (isGrounded)
+        {
+            isDashing = false;
+            Renderer.color = Color.white;
+            yield break;
+        }
     }
+
 
     private void Flip() //flips the fucker
     {

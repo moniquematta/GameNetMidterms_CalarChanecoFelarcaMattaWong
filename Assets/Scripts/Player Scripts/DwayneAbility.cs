@@ -8,14 +8,61 @@ public class DwayneAbility : MonoBehaviour
     private float _gravityScale;
     private bool _isClimbActive;
 
+    private float _poundSpeed = 30f;
+    private bool _isPoundActive = false;
+    private bool _isGrounded;
+    private Player2DController playerScript;
+
     public bool IsClimbActive => _isClimbActive;
 
     private void Start()
     {
         _rigidbody = GetComponent<Rigidbody2D>();
         _gravityScale = _rigidbody.gravityScale; // Save gravity so it can be restored when climbing ends
+        playerScript = GetComponent<Player2DController>();
     }
 
+    private void FixedUpdate()
+    {
+        _isGrounded = playerScript.isGrounded;
+        
+        if (!_isClimbActive)
+        {
+            return;
+        }
+
+        if (!GameManager.allowMovement)
+        {
+            _rigidbody.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        // The Vertical axis maps to W/S
+        float climbDirection = Input.GetAxisRaw("Vertical");
+        _rigidbody.linearVelocity = new Vector2(0f, climbDirection * _climbSpeed);
+    }
+
+    #region Collision Handlers
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        UpdateWallContact(collision);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        UpdateWallContact(collision);
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.collider == _climbableWall)
+        {
+            ClearClimbableWall();
+        }
+    }
+    #endregion
+
+    #region Climb Logic
     public void ActivateClimb()
     {
         // Pressing F again releases climb
@@ -34,42 +81,6 @@ public class DwayneAbility : MonoBehaviour
         _isClimbActive = true;
         _rigidbody.gravityScale = 0f;
         _rigidbody.linearVelocity = Vector2.zero;
-    }
-
-    private void FixedUpdate()
-    {
-        if (!_isClimbActive)
-        {
-            return;
-        }
-
-        if (!GameManager.allowMovement)
-        {
-            _rigidbody.linearVelocity = Vector2.zero;
-            return;
-        }
-
-        // The Vertical axis maps to W/S
-        float climbDirection = Input.GetAxisRaw("Vertical");
-        _rigidbody.linearVelocity = new Vector2(0f, climbDirection * _climbSpeed);
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        UpdateWallContact(collision);
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        UpdateWallContact(collision);
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.collider == _climbableWall)
-        {
-            ClearClimbableWall();
-        }
     }
 
     private void UpdateWallContact(Collision2D collision)
@@ -116,4 +127,26 @@ public class DwayneAbility : MonoBehaviour
         _rigidbody.gravityScale = _gravityScale;
         _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, 0f);
     }
+    #endregion
+
+    #region Ground Pound Logic
+    public void ActivatePound()
+    {
+        Vector2 dashDirection = Vector2.down;
+        _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, dashDirection.y * _poundSpeed);
+        _isPoundActive = true; // Pounding commence
+
+        if (_isGrounded) // Check if the player has touched the ground
+        {
+            ResetPound();
+        }
+    }
+
+    private void ResetPound()
+    {
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, 0f);
+        _isPoundActive = false; // Dash ended
+    }
+    #endregion
 }
