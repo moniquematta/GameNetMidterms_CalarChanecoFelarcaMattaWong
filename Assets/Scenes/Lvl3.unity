@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 72452004}
   m_Layer: 0
   m_Name: Poundable
-  m_TagString: Untagged
+  m_TagString: poundable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

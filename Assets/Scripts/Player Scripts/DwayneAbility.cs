@@ -52,6 +52,13 @@ public class DwayneAbility : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         UpdateWallContact(collision);
+
+        //When pounding, break poundable objects
+        if (_isPoundActive && collision.gameObject.CompareTag("poundable"))
+        {
+            Debug.Log("Pounding!");
+            Destroy(collision.gameObject);
+        }
     }
 
     private void OnCollisionStay2D(Collision2D collision)
