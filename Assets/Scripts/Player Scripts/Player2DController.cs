@@ -147,16 +147,18 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
 
     IEnumerator Pound()
     {
+        DwayneAbility dwayneAbility = abilityScript.GetComponent<DwayneAbility>();
         isDashing = true;
         Renderer.color = Color.blue;
-        abilityScript.GetComponent<DwayneAbility>().ActivatePound();
+        dwayneAbility.ActivatePound();
 
-        if (isGrounded)
+        if (!dwayneAbility.IsPoundActive)
         {
             isDashing = false;
             Renderer.color = Color.white;
-            yield break;
         }
+
+        yield return new WaitUntil(() => !dwayneAbility.IsPoundActive);
     }
 
 

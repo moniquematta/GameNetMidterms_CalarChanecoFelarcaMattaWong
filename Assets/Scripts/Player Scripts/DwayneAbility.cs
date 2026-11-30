@@ -14,6 +14,7 @@ public class DwayneAbility : MonoBehaviour
     private Player2DController playerScript;
 
     public bool IsClimbActive => _isClimbActive;
+    public bool IsPoundActive => _isPoundActive;
 
     private void Start()
     {
