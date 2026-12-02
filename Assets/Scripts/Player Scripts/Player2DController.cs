@@ -3,6 +3,7 @@ using Photon.Realtime;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
     public SpriteRenderer Renderer;
     public bool isGrounded = false;
     private bool isDashing = false;
+    private bool isDoubleJumped = false; //Emma exclusive
     private float horizontal;
     private bool isFacingRight = true;
 
@@ -93,11 +95,27 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         // Flip sprite based on direction (from PlayerMovement)
         Flip();
 
-        // Jump (took this from sir cause I dont wanna add ground point)
-        if (Input.GetButtonDown("Jump") && isGrounded && !isClimbing)
+
+        // ====== CHARACTER ABILITIES ======
+        // Jump (Allow double jump specifically for Emma)
+        if (Input.GetButtonDown("Jump"))
         {
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            isGrounded = false;
+            //Double jump for Emma, which is only allowed when airborne.
+            //Nerfed to 3/4 of the normal jump force to prevent abuse.
+            if (gameObject.name == "Player1(Clone)" && !isGrounded && !isDoubleJumped)
+            {
+                //I would make code to spin Emma's sprite, but that requires messing with the prefab.
+                //Preferably, we'd have more feedback like particles but we'll have to worry about that in the polish phase.
+                isDoubleJumped = true;
+                rb.AddForce(Vector2.up * (jumpForce * 0.75f), ForceMode2D.Impulse);
+            }
+
+            //Otherwise, normal jump
+            else if (isGrounded && !isClimbing)
+            {
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                isGrounded = false;
+            }
         }
 
         // Dash ability (for Emma) -- Shift key
@@ -211,6 +229,7 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         if (collision.contacts[0].normal.y > 0.5f)
         {
             isGrounded = true;
+            isDoubleJumped = false;
         }
     }
 
@@ -221,6 +240,7 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         {
             stream.SendNext(transform.position);
             stream.SendNext(isFacingRight);
+            stream.SendNext(Renderer.color); //THIS IS UNTESTED, PLS LET MILO KNOW IF IT DOESN'T WORK
         }
         else // makes sure that the remote players receive the data
         {
