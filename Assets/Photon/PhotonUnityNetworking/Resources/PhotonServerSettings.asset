@@ -45,6 +45,8 @@ MonoBehaviour:
   - RPC_StartTimer
   - RPC_ToggleBlocker
   - RPC_Grab
+  - RPC_ConfirmCollection
+  - RPC_RequestCollection
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

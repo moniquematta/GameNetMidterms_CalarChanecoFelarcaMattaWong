@@ -9549,6 +9549,18 @@ PrefabInstance:
       propertyPath: orthographic size
       value: 3.3
       objectReference: {fileID: 0}
+    - target: {fileID: 2829058745837109494, guid: 81b82931caea57c42a3e78ed138a0457, type: 3}
+      propertyPath: m_NormalizedViewPortRect.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2829058745837109494, guid: 81b82931caea57c42a3e78ed138a0457, type: 3}
+      propertyPath: m_NormalizedViewPortRect.width
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2829058745837109494, guid: 81b82931caea57c42a3e78ed138a0457, type: 3}
+      propertyPath: m_NormalizedViewPortRect.height
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3140168143427502513, guid: 81b82931caea57c42a3e78ed138a0457, type: 3}
       propertyPath: m_Name
       value: Player2
@@ -9849,6 +9861,18 @@ PrefabInstance:
     - target: {fileID: 183011960670684455, guid: 1ebff0aee81439a4fbc399efa9b0b7ff, type: 3}
       propertyPath: orthographic size
       value: 3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 183011960670684455, guid: 1ebff0aee81439a4fbc399efa9b0b7ff, type: 3}
+      propertyPath: m_NormalizedViewPortRect.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 183011960670684455, guid: 1ebff0aee81439a4fbc399efa9b0b7ff, type: 3}
+      propertyPath: m_NormalizedViewPortRect.width
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 183011960670684455, guid: 1ebff0aee81439a4fbc399efa9b0b7ff, type: 3}
+      propertyPath: m_NormalizedViewPortRect.height
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 474824174379337786, guid: 1ebff0aee81439a4fbc399efa9b0b7ff, type: 3}
       propertyPath: m_LocalPosition.x
