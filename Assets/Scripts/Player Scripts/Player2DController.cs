@@ -1,12 +1,11 @@
 ﻿﻿﻿﻿﻿using Photon.Pun;
-using Photon.Realtime;
 using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Player2DController : MonoBehaviourPun, IPunObservable
@@ -135,6 +134,21 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         {
             StartCoroutine(Pound());
         }
+
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            SceneManager.LoadScene("Lvl1");
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            SceneManager.LoadScene("Lvl2");
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            SceneManager.LoadScene("Lvl3");
+        }
+#endif
     }
 
     // ============== EMMA ABILITY ===============
