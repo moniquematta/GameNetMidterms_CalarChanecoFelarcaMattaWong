@@ -13,7 +13,7 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
 {
     [Header("Movement Settings")]
     public float moveSpeed = 8f;
-    public float jumpForce = 7f;
+    private float jumpForce = 10f;
 
     private Rigidbody2D rb;
     public SpriteRenderer Renderer;
