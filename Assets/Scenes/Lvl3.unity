@@ -9095,7 +9095,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7039c2e2c3a46e042bb99e6ede39496b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinWarp
-  sceneName: Lvl2
+  sceneName: WinScreen
 --- !u!61 &1559482334
 BoxCollider2D:
   m_ObjectHideFlags: 0
