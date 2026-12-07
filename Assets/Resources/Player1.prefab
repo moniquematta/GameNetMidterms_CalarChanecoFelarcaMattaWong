@@ -62,9 +62,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 0.5
-    height: 1
+    y: 0.5
+    width: 1
+    height: 0.5
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -356,7 +356,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player2DController
   moveSpeed: 5
-  jumpForce: 7.2
   Renderer: {fileID: 3407857857080577019}
   isGrounded: 1
   abilityScript: {fileID: 5060805824926971811}

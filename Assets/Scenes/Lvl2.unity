@@ -2443,11 +2443,11 @@ Transform:
   m_GameObject: {fileID: 341926708}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -24.311, y: 16, z: 0}
-  m_LocalScale: {x: 0.012265287, y: 0.17203799, z: 0.8014916}
+  m_LocalPosition: {x: 35.783325, y: 30.210001, z: 0}
+  m_LocalScale: {x: 0.12173298, y: 0.11741593, z: 0.8014916}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 994797564}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!70 &341926713
 CapsuleCollider2D:
@@ -2992,7 +2992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformToggle
   plate:
   - {fileID: 341926709}
-  visibleWhenPressed: 0
+  visibleWhenPressed: 1
 --- !u!4 &435868513
 Transform:
   m_ObjectHideFlags: 0
@@ -5628,7 +5628,6 @@ Transform:
   - {fileID: 1659000682}
   - {fileID: 760023477}
   - {fileID: 1048570888}
-  - {fileID: 341926712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &994797565
@@ -13201,7 +13200,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformToggle
   plate:
   - {fileID: 163038051}
-  visibleWhenPressed: 0
+  visibleWhenPressed: 1
 --- !u!4 &2040433193
 Transform:
   m_ObjectHideFlags: 0
@@ -14106,6 +14105,7 @@ SceneRoots:
   - {fileID: 519166367}
   - {fileID: 1193768894}
   - {fileID: 1373957655}
+  - {fileID: 341926712}
   - {fileID: 2683316}
   - {fileID: 1922958617}
   - {fileID: 1983867725}
