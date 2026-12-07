@@ -240,7 +240,7 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
         {
             stream.SendNext(transform.position);
             stream.SendNext(isFacingRight);
-            stream.SendNext(Renderer.color); //THIS IS UNTESTED, PLS LET MILO KNOW IF IT DOESN'T WORK
+            //stream.SendNext(Renderer.color); //THIS IS UNTESTED, PLS LET MILO KNOW IF IT DOESN'T WORK
         }
         else // makes sure that the remote players receive the data
         {
