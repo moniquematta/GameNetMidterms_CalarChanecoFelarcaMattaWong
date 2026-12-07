@@ -124,8 +124,8 @@ public class Player2DController : MonoBehaviourPun, IPunObservable
             StartCoroutine(Dash());
         }
 
-        // Climb ability (for Dwayne) -- C key
-        if (gameObject.name == "Player2(Clone)" && Input.GetKeyDown(KeyCode.C))
+        // Climb ability (for Dwayne) -- F key
+        if (gameObject.name == "Player2(Clone)" && Input.GetKeyDown(KeyCode.F))
         {
             StartCoroutine(Climb());
         }
